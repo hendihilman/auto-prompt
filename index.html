@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Auto Konten Generator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 20px;
+      }
+      .card {
+        background: white;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+      button {
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        background: black;
+        color: white;
+        cursor: pointer;
+      }
+      pre {
+        white-space: pre-wrap;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Auto Konten Generator + Product + Actor Image</h1>
+
+    <div class="card">
+      <input placeholder="Nama Produk" id="produk" />
+      <input placeholder="Keunggulan 1" id="k1" />
+      <input placeholder="Keunggulan 2" id="k2" />
+      <input placeholder="Target Market" id="target" />
+      <input placeholder="Harga" id="harga" />
+      <input placeholder="Masalah yang diselesaikan" id="masalah" />
+
+      <label>Upload Gambar Produk</label>
+      <input type="file" id="productImage" />
+      <p id="productName"></p>
+
+      <label>Upload Foto Bintang Iklan</label>
+      <input type="file" id="actorImage" />
+      <p id="actorName"></p>
+
+      <button onclick="generate()">Generate Prompt</button>
+    </div>
+
+    <div id="hasil"></div>
+
+    <script>
+      let productImageName = '';
+      let actorImageName = '';
+
+      document.getElementById('productImage').addEventListener('change', function (e) {
+        if (e.target.files[0]) {
+          productImageName = e.target.files[0].name;
+          document.getElementById('productName').innerText = 'Product: ' + productImageName;
+        }
+      });
+
+      document.getElementById('actorImage').addEventListener('change', function (e) {
+        if (e.target.files[0]) {
+          actorImageName = e.target.files[0].name;
+          document.getElementById('actorName').innerText = 'Actor: ' + actorImageName;
+        }
+      });
+
+      function generate() {
+        const produk = document.getElementById('produk').value;
+        const k1 = document.getElementById('k1').value;
+        const k2 = document.getElementById('k2').value;
+        const target = document.getElementById('target').value;
+        const harga = document.getElementById('harga').value;
+        const masalah = document.getElementById('masalah').value;
+
+        const hook = `Use the uploaded product image as reference.
+Use the uploaded actor image as the person in the video.
+Do not change product design, keep identical to reference image.
+Cinematic realistic video, vertical 9:16, the actor holding ${produk},
+soft lighting, clean background, surprised expression,
+she speaks Indonesian: "${masalah} akhirnya ada solusinya"`;
+
+        const tengah = `Use the uploaded product image as reference.
+Use the uploaded actor image as the person in the video.
+Realistic video, the actor using ${produk},
+showing ${k1} and ${k2},
+smooth camera movement,
+she speaks Indonesian: "${k1}, jadi cocok buat ${target}"`;
+
+        const closing = `Use the uploaded product image as reference.
+Use the uploaded actor image as the person in the video.
+Realistic video, the actor smiling while holding ${produk},
+slow zoom, natural lighting,
+she speaks Indonesian: "harganya juga cuma ${harga}, yang mau samaan klik keranjang nya ya"`;
+
+        document.getElementById('hasil').innerHTML = `
+    <div class="card">
+      <h3>Hook</h3>
+      <pre>${hook}</pre>
+    </div>
+
+    <div class="card">
+      <h3>Tengah</h3>
+      <pre>${tengah}</pre>
+    </div>
+
+    <div class="card">
+      <h3>Closing</h3>
+      <pre>${closing}</pre>
+    </div>
+  `;
+      }
+    </script>
+  </body>
+</html>
